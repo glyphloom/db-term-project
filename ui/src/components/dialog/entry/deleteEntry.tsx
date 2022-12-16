@@ -1,18 +1,22 @@
-import { Button, DialogTitle, FormControl, FormLabel, TextField } from "@mui/material"
+import Button from "@mui/material/Button"
 import Dialog from "@mui/material/Dialog"
+import DialogTitle from "@mui/material/DialogTitle"
+import FormControl from "@mui/material/FormControl"
+import FormLabel from "@mui/material/FormLabel"
+import TextField from "@mui/material/TextField"
 import Box from "@mui/system/Box"
 import Stack from "@mui/system/Stack"
 import { useAppSelector } from "../../../hooks/hooks"
 import { DeleteEntryById } from "../../../request/model/entry"
 
 interface Props {
-	defaultId?: number
+	defaultEntryId?: number
 	open: boolean
 	setOpen: (open: boolean) => void
 	callBack: () => void
 }
 
-function DeleteEntryDialog({ open, setOpen, callBack, defaultId }: Props) {
+function DeleteEntryDialog({ open, setOpen, callBack, defaultEntryId }: Props) {
 	const user = useAppSelector(state => state.user.user)
 
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -39,7 +43,7 @@ function DeleteEntryDialog({ open, setOpen, callBack, defaultId }: Props) {
 					<FormControl>
 						<Stack spacing={1}>
 							<FormLabel>ID книги</FormLabel>
-							<TextField name="id" defaultValue={defaultId == undefined ? "" : defaultId} />
+							<TextField name="id" defaultValue={defaultEntryId} />
 							<Button type="submit">Удалить</Button>
 						</Stack>
 					</FormControl>
