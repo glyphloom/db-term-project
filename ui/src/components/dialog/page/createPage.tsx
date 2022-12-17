@@ -15,7 +15,7 @@ interface Props {
 	defaultChapterId?: number
 }
 
-function CreateChapterDialog({ open, setOpen, callBack, defaultChapterId }: Props) {
+function CreatePageDialog({ open, setOpen, callBack, defaultChapterId }: Props) {
 	const user = useAppSelector(state => state.user.user)
 
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -46,7 +46,7 @@ function CreateChapterDialog({ open, setOpen, callBack, defaultChapterId }: Prop
 				<Box component="form" onSubmit={handleSubmit}>
 					<FormControl>
 						<FormLabel>ID главы</FormLabel>
-						<TextField name="entryId" defaultValue={defaultChapterId} />
+						<TextField name="chapterId" defaultValue={defaultChapterId} />
 						<Button type="submit">Создать</Button>
 					</FormControl>
 				</Box>
@@ -55,4 +55,4 @@ function CreateChapterDialog({ open, setOpen, callBack, defaultChapterId }: Prop
 	)
 }
 
-export default CreateChapterDialog
+export default CreatePageDialog
