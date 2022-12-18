@@ -51,7 +51,7 @@ function CreateThreadDialog({ open, setOpen, callBack, defaultPageId }: Props) {
 	return (
 		<Dialog open={open} onClose={() => setOpen(false)}>
 			<Box sx={{ margin: "20px" }}>
-				<DialogTitle>Создать главу</DialogTitle>
+				<DialogTitle>Создать тред</DialogTitle>
 				<Box component="form" onSubmit={handleSubmit}>
 					<FormControl>
 						<FormLabel>Содержимое</FormLabel>

@@ -37,7 +37,7 @@ function DeleteThreadDialog({ open, setOpen, callBack, defaultThreadId }: Props)
 	return (
 		<Dialog open={open} onClose={() => setOpen(false)}>
 			<Box sx={{ margin: "20px" }}>
-				<DialogTitle>Удалить нить</DialogTitle>
+				<DialogTitle>Удалить тред</DialogTitle>
 				<Box component="form" onSubmit={handleSubmit}>
 					<FormControl>
 						<FormLabel>ID нити</FormLabel>
